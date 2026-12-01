@@ -10,7 +10,7 @@ A modern, privacy-first Windows desktop application that detects, validates, ext
 [![.NET](https://img.shields.io/badge/.NET-10.0%20LTS-512BD4?style=for-the-badge&logo=dotnet)](https://dotnet.microsoft.com/)
 [![UI](https://img.shields.io/badge/UI-WPF%20Dark%20%26%20Light-7C5CFC?style=for-the-badge)](https://github.com)
 [![License](https://img.shields.io/badge/License-MIT-2FBF71?style=for-the-badge)](LICENSE)
-[![CI](https://img.shields.io/github/actions/workflow/status/OWNER/GamePack/ci.yml?branch=main&style=for-the-badge&label=CI%20Build%20%26%20Tests)](.github/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/mrFIXEREXE/GamePack/ci.yml?branch=main&style=for-the-badge&label=CI%20Build%20%26%20Tests)](.github/workflows/ci.yml)
 
 ---
 
@@ -97,7 +97,7 @@ Download **`GamePack.App.exe`** from [Releases](../../releases) — no installat
 - Optional: [7-Zip](https://www.7-zip.org/) for RAR, 7Z, ISO, and split archives
 
 ```powershell
-git clone https://github.com/OWNER/GamePack.git
+git clone https://github.com/mrFIXEREXE/GamePack.git
 cd GamePack
 dotnet restore GamePack.slnx
 dotnet build GamePack.slnx -c Release
