@@ -1,0 +1,76 @@
+<UserControl x:Class="GamePack.App.Views.HistoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="28,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Margin="0,0,0,14">
+            <StackPanel>
+                <TextBlock Text="Operation History" Style="{StaticResource PageTitleStyle}"/>
+                <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource MutedTextStyle}" Margin="0,4,0,0"/>
+            </StackPanel>
+            <Button Content="Export Diagnostic Report" Style="{StaticResource SecondaryButtonStyle}"
+                    HorizontalAlignment="Right" VerticalAlignment="Center"
+                    Command="{Binding ExportDiagnosticCommand}"/>
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="180"/>
+            </Grid.ColumnDefinitions>
+            <TextBox Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"/>
+            <ComboBox Grid.Column="2" ItemsSource="{Binding StatusFilters}" SelectedItem="{Binding SelectedStatusFilter}"/>
+        </Grid>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.2*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <ListBox ItemsSource="{Binding FilteredJobs}" SelectedItem="{Binding SelectedJob}"
+                         Background="Transparent" BorderThickness="0">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="{DynamicResource ElevatedSurfaceBrush}" CornerRadius="8" Padding="10" Margin="0,0,0,6">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding StartedAtUtc, StringFormat='{}{0:yyyy-MM-dd HH:mm:ss} UTC'}" Style="{StaticResource MutedTextStyle}" FontSize="11.5"/>
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="1" Text="{Binding Status}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource CardBorderStyle}">
+                <StackPanel Visibility="{Binding SelectedJob, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Text="{Binding SelectedJob.DisplayName}" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                    <TextBlock Text="{Binding SelectedJob.Status, StringFormat='Status: {0}'}" Margin="0,0,0,4"/>
+                    <TextBlock Text="{Binding SelectedJob.Format, StringFormat='Format: {0}'}" Margin="0,0,0,4"/>
+                    <TextBlock Text="{Binding SelectedJob.FilesExtracted, StringFormat='Files Extracted: {0}'}" Margin="0,0,0,4"/>
+                    <TextBlock Text="{Binding SelectedJob.DestinationPath, StringFormat='Destination: {0}'}" TextWrapping="Wrap" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,8"/>
+                    <TextBlock Text="{Binding SelectedJob.ErrorCode, StringFormat='Error Code: {0}'}" Foreground="{DynamicResource ErrorBrush}" Margin="0,0,0,4"/>
+                    <TextBlock Text="{Binding SelectedJob.ErrorMessage}" Foreground="{DynamicResource ErrorBrush}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                    <Button Content="Copy Error Message" Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Left"
+                            Command="{Binding CopyErrorCommand}"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

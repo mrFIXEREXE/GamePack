@@ -1,0 +1,38 @@
+<UserControl x:Class="GamePack.App.Views.AboutView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28,24" MaxWidth="760" HorizontalAlignment="Left">
+            <TextBlock Text="About GamePack" Style="{StaticResource PageTitleStyle}" Margin="0,0,0,16"/>
+
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="GamePack v1.0.0" FontSize="18" FontWeight="SemiBold"/>
+                    <TextBlock Text="Windows desktop application that detects, validates, extracts, and organizes multi-part game archives into a clean local library."
+                               Style="{StaticResource MutedTextStyle}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="Archive Engine Status" Style="{StaticResource SectionTitleStyle}" Margin="0,0,0,8"/>
+                    <TextBlock Text="{Binding EngineName, StringFormat='Engine: {0}'}" Margin="0,0,0,3"/>
+                    <TextBlock Text="{Binding EngineVersion, StringFormat='Version: {0}'}" Margin="0,0,0,3"/>
+                    <TextBlock Text="{Binding EnginePath, StringFormat='Path: {0}'}" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,6"/>
+                    <TextBlock Text="{Binding EngineMessage}" Style="{StaticResource MutedTextStyle}" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <TextBlock Text="Security &amp; Privacy Commitments" Style="{StaticResource SectionTitleStyle}" Margin="0,0,0,8"/>
+                    <TextBlock Text="• 100% local processing — no accounts, no telemetry, no file paths uploaded." Style="{StaticResource MutedTextStyle}" Margin="0,2"/>
+                    <TextBlock Text="• Path traversal protection blocks archive entries escaping the target folder." Style="{StaticResource MutedTextStyle}" Margin="0,2"/>
+                    <TextBlock Text="• Source archives are never modified, moved, or deleted automatically." Style="{StaticResource MutedTextStyle}" Margin="0,2"/>
+                    <TextBlock Text="• Passwords are held only in memory during extraction and never saved or logged." Style="{StaticResource MutedTextStyle}" Margin="0,2"/>
+                    <TextBlock Text="• Extracted files are never executed automatically." Style="{StaticResource MutedTextStyle}" Margin="0,2"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,96 @@
+<UserControl x:Class="GamePack.App.Views.LibraryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="28,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Game Library" Style="{StaticResource PageTitleStyle}" Margin="0,0,0,14"/>
+
+        <!-- Search & Filter Bar -->
+        <Grid Grid.Row="1" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="170"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="160"/>
+            </Grid.ColumnDefinitions>
+            <TextBox Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}" ToolTip="Search by game name"/>
+            <ComboBox Grid.Column="2" ItemsSource="{Binding StatusFilters}" SelectedItem="{Binding SelectedStatusFilter}"/>
+            <ComboBox Grid.Column="4" ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SelectedSort}"/>
+        </Grid>
+
+        <!-- Library Split -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.4*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <Grid>
+                    <TextBlock Text="No extracted games in your library yet."
+                               Style="{StaticResource MutedTextStyle}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                               Visibility="{Binding HasEntries, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}"/>
+
+                    <ListBox ItemsSource="{Binding FilteredEntries}" SelectedItem="{Binding SelectedEntry}"
+                             Background="Transparent" BorderThickness="0"
+                             Visibility="{Binding HasEntries, Converter={StaticResource BoolToVis}}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{DynamicResource ElevatedSurfaceBrush}" CornerRadius="8" Padding="12" Margin="0,0,0,8">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" FontSize="14"/>
+                                            <TextBlock Text="{Binding OutputPath}" Style="{StaticResource MutedTextStyle}" FontSize="11.5" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" HorizontalAlignment="Right" Margin="12,0,0,0">
+                                            <TextBlock Text="{Binding ExtractedBytes, Converter={StaticResource BytesToStr}}" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                                            <TextBlock Text="{Binding ExtractionStatus}" Style="{StaticResource MutedTextStyle}" FontSize="11.5" HorizontalAlignment="Right"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource CardBorderStyle}">
+                <StackPanel Visibility="{Binding SelectedEntry, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Text="{Binding SelectedEntry.DisplayName}" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <TextBlock Text="{Binding SelectedEntry.OutputPath}" Style="{StaticResource MutedTextStyle}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+
+                    <TextBlock Text="{Binding SelectedEntry.OriginalArchiveBytes, Converter={StaticResource BytesToStr}, StringFormat='Archive Size: {0}'}" Margin="0,0,0,4"/>
+                    <TextBlock Text="{Binding SelectedEntry.ExtractedBytes, Converter={StaticResource BytesToStr}, StringFormat='Extracted Size: {0}'}" Margin="0,0,0,14"/>
+
+                    <Button Content="Open Folder in Explorer" Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Stretch"
+                            Command="{Binding OpenFolderCommand}" Margin="0,0,0,14"/>
+
+                    <TextBlock Text="Rename Library Entry (files on disk are untouched)" Style="{StaticResource MutedTextStyle}" Margin="0,0,0,4"/>
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox Text="{Binding RenameText, UpdateSourceTrigger=PropertyChanged}"/>
+                        <Button Grid.Column="1" Content="Rename" Style="{StaticResource SecondaryButtonStyle}" Margin="8,0,0,0"
+                                Command="{Binding RenameSelectedCommand}"/>
+                    </Grid>
+
+                    <Button Content="Remove from Library (Keep Files)" Style="{StaticResource SecondaryButtonStyle}"
+                            Command="{Binding RemoveFromLibraryCommand}"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

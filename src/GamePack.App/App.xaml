@@ -1,0 +1,40 @@
+﻿<Application x:Class="GamePack.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:GamePack.App.ViewModels"
+             xmlns:views="clr-namespace:GamePack.App.Views"
+             xmlns:svc="clr-namespace:GamePack.App.Services">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/DarkTheme.xaml"/>
+                <ResourceDictionary Source="Themes/SharedStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <svc:BoolToVisibilityConverter x:Key="BoolToVis"/>
+            <svc:BytesToStringConverter x:Key="BytesToStr"/>
+
+            <DataTemplate DataType="{x:Type vm:HomeViewModel}">
+                <views:HomeView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:ImportViewModel}">
+                <views:ImportView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:LibraryViewModel}">
+                <views:LibraryView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:TasksViewModel}">
+                <views:TasksView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:HistoryViewModel}">
+                <views:HistoryView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+                <views:SettingsView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:AboutViewModel}">
+                <views:AboutView/>
+            </DataTemplate>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

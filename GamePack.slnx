@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GamePack.App/GamePack.App.csproj" />
+    <Project Path="src/GamePack.Application/GamePack.Application.csproj" />
+    <Project Path="src/GamePack.Core/GamePack.Core.csproj" />
+    <Project Path="src/GamePack.Infrastructure/GamePack.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GamePack.Application.Tests/GamePack.Application.Tests.csproj" />
+    <Project Path="tests/GamePack.Core.Tests/GamePack.Core.Tests.csproj" />
+    <Project Path="tests/GamePack.IntegrationTests/GamePack.IntegrationTests.csproj" />
+  </Folder>
+</Solution>
